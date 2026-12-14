@@ -1,10 +1,25 @@
+# ---- 版本控制与本地开发环境 ----
 .git
+.gitignore
 .venv
 __pycache__
 *.py[cod]
 .env
+.DS_Store
+
+# ---- 前端依赖与构建产物 ----
 frontend/node_modules
 frontend/dist
+frontend/coverage
+
+# ---- 运行时由 volume 提供 ----
 data/uploads
+
+# ---- 评测 / 实验 / 论文产物：体积大，运行时不读取 ----
+# 注意：容器内如需跑评测（scripts/baseline_comparison.py 等），
+# 用 `-v ./datasets:/app/datasets` 临时挂载，不要重新纳入镜像。
+datasets
 evaluation/results
-.DS_Store
+outputs
+paper
+多智能体订单解析系统答辩

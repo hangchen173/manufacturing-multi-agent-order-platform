@@ -28,7 +28,22 @@
 3. 构建并启动全部服务：
 
    ```bash
-   docker compose up -d --build
+# 只改了后端 Python 代码（最常见）
+docker compose up -d --build api
+# → 只重建 api，pip install / 模型下载层全部命中缓存
+
+# 只改了前端
+docker compose up -d --build web
+
+# 只改了 .env，或者想重启
+docker compose up -d
+# → 不需要 --build，直接重启容器
+
+# 诊断：看每一层是 CACHED 还是重跑
+docker compose build --progress=plain api
+
+# 真的需要从头（极少用）
+docker compose build --no-cache api
    ```
 
 4. 打开 [http://localhost:8080](http://localhost:8080)。
