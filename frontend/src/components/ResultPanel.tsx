@@ -5,6 +5,7 @@ import { decisionLabels, normalizationFieldLabel, statusLabels } from '../lib/la
 import type { MatchedOrderItem, NormalizationChange, OrderDetail, RiskIssue, Transition } from '../types'
 import { MaterialTable } from './MaterialTable'
 import { MetricsRow } from './MetricsRow'
+import { RagPanel } from './RagPanel'
 import { RiskIssues } from './RiskIssues'
 import { StatusBadge } from './StatusBadge'
 
@@ -99,6 +100,8 @@ export const ResultPanel = memo(function ResultPanel({ order, busy, onConfirm }:
         <h3>物料匹配结果</h3>
         <MaterialTable items={items} />
       </section>
+
+      <RagPanel orderId={order.order_id} />
 
       {normalizations.length > 0 && (
         <div className="result-section defer-paint">

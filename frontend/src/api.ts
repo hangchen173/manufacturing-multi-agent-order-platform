@@ -1,4 +1,4 @@
-import type { OrderDetail, OrderSummary } from './types'
+import type { OrderDetail, OrderSummary, OrderTrace } from './types'
 
 type ApiResponse<T> = { success: boolean; data?: T; message?: string }
 
@@ -25,6 +25,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   listOrders: (signal?: AbortSignal) => request<OrderSummary[]>('/orders', { signal }),
   getOrder: (id: string, signal?: AbortSignal) => request<OrderDetail>(`/orders/${id}`, { signal }),
+  getTrace: (id: string, signal?: AbortSignal) => request<OrderTrace>(`/orders/${id}/trace`, { signal }),
   submitText: (orderText: string) => request<{ order_id: string }>('/upload_text', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_text: orderText }) }),
   submitFile: (file: File) => { const form = new FormData(); form.append('file', file); return request<{ order_id: string }>('/upload', { method: 'POST', body: form }) },
   confirm: (id: string, action: 'confirm' | 'reject') => request<{ order_id: string }>(`/confirm/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action }) }),

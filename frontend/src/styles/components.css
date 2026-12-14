@@ -899,3 +899,15 @@
     font-size: var(--text-xl);
   }
 }
+
+/* RAG 审核参考正文：保留模型输出的换行与段落结构，限制高度避免长文撑爆面板。 */
+.rag-summary {
+  white-space: pre-wrap;
+  line-height: 1.75;
+  max-height: 32rem;
+  overflow-y: auto;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
