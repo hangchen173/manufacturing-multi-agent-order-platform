@@ -36,25 +36,24 @@
 3. 构建并启动全部服务：
 
    ```bash
-# 只改了后端 Python 代码（最常见）
-docker compose up -d --build api
-# → 只重建 api，pip install / 模型下载层全部命中缓存
-
-# 只改了前端
-docker compose up -d --build web
-
-# 只改了 .env，或者想重启
-docker compose up -d
-# → 不需要 --build，直接重启容器
-
-# 诊断：看每一层是 CACHED 还是重跑
-docker compose build --progress=plain api
-
-# 真的需要从头（极少用）
-docker compose build --no-cache api
+   docker compose up -d --build
    ```
 
 4. 打开 [http://localhost:8080](http://localhost:8080)。
+
+日常修改后只重建变更的服务：
+
+```bash
+docker compose up -d --build api  # 后端改动
+docker compose up -d --build web  # 前端改动
+docker compose up -d              # 只改环境变量或重启
+```
+
+查看构建缓存命中情况：
+
+```bash
+docker compose build --progress=plain api
+```
 
 首次构建会下载 Python 依赖和 `all-MiniLM-L6-v2` 嵌入模型。PostgreSQL 不暴露给宿主机；停止或重建服务不会删除订单数据。只有执行 `docker compose down -v` 才会删除 PostgreSQL 命名卷。
 
