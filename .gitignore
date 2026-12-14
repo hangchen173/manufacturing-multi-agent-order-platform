@@ -9,7 +9,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 lib64/
 parts/
 sdist/
@@ -66,3 +66,36 @@ datasets/self_built/*
 
 evaluation/results/*
 !evaluation/results/excel_column_fix_20260912/
+
+# ============================================================
+# 个人 / 学术材料：仅本地保留，不入库
+# 本仓库只提交工程文件；报告、论文、开题、答辩等材料一律留在本地
+# ============================================================
+
+# Markdown：默认全部忽略，仅放行工程文档
+*.md
+!README.md
+!AGENTS.md
+!**/README.md
+!MULTI_AGENT_DESIGN.md
+!PROJECT_HISTORY.md
+!evaluation/EVALUATION_PLAN.md
+!evaluation/templates/*.md
+
+# 办公与出版格式
+*.docx
+*.doc
+*.pptx
+*.ppt
+
+# 实验报告、开题材料与答辩材料
+实验报告_*
+开题材料_*
+多智能体订单解析系统答辩/
+assets/
+outputs/
+
+# 一次性演示与截图脚本（硬编码本机绝对路径，不可复现，不入库）
+scripts/demo_capture*.js
+scripts/ui_capture*.js
+scripts/fix_dataset_dates.py
