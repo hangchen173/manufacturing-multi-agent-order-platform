@@ -10,6 +10,12 @@
 - PostgreSQL：订单快照、状态和归档记录，数据由 Docker 命名卷持久化。
 - FAISS：物料索引；索引和上传文件保存在挂载的 `data/` 目录。
 
+## 文档
+
+- [docs/](docs/)：多智能体设计（[MULTI_AGENT_DESIGN.md](docs/MULTI_AGENT_DESIGN.md)）与项目演进记录（[PROJECT_HISTORY.md](docs/PROJECT_HISTORY.md)）
+- [AGENTS.md](AGENTS.md)：给 AI 协作方的工程约定
+- [evaluation/EVALUATION_PLAN.md](evaluation/EVALUATION_PLAN.md)：评测口径
+
 ## 一键启动
 
 1. 创建环境配置：
