@@ -55,7 +55,7 @@ git push origin system --follow-tags
 
 论文分支产生的新实验工具只有在确实改善系统运行能力时才回到 `system`。回移时必须补充系统测试和 Docker 验证。
 
-不再使用的旧分支只保留远程历史，不作为开发入口。新的工作直接提交到 `system` 或 `paper`，每次提交说明对应的目标。
+GitHub 默认分支设为 `system`。旧开发分支 `main`、`develop`、`develop_excel` 和历史准备分支已退出开发流程，不再作为入口。新的工作只提交到 `system` 或 `paper`，每次提交说明对应的目标。`paper` 目前作为本地研究分支维护，论文材料推送到远端前须确认其可见范围。
 
 ## 文件归属
 
