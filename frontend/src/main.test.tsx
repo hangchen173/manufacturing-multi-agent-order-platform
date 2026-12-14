@@ -5,6 +5,7 @@ import App from './main'
 const { api } = vi.hoisted(() => ({ api: {
   listOrders: vi.fn(),
   getOrder: vi.fn(),
+  getTrace: vi.fn(),
   submitText: vi.fn(),
   submitFile: vi.fn(),
   confirm: vi.fn(),
@@ -24,6 +25,7 @@ describe('order console', () => {
     vi.clearAllMocks()
     api.listOrders.mockResolvedValue([{ order_id: 'order-1', status: 'needs_confirmation', created_at: '2026-08-24T10:00:00Z', updated_at: '2026-08-24T10:00:00Z', confirmation_count: 1 }])
     api.getOrder.mockResolvedValue(detail)
+    api.getTrace.mockResolvedValue({ messages: [] })
     api.submitText.mockResolvedValue({ order_id: 'order-1' })
     api.submitFile.mockResolvedValue({ order_id: 'order-1' })
     api.confirm.mockResolvedValue({ order_id: 'order-1' })

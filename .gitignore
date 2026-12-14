@@ -81,6 +81,8 @@ evaluation/results/*
 !PROJECT_HISTORY.md
 !evaluation/EVALUATION_PLAN.md
 !evaluation/templates/*.md
+!docs/BRANCHING.md
+!docs/SYSTEM_RUNBOOK.md
 
 # 办公与出版格式
 *.docx

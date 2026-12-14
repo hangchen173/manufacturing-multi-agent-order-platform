@@ -2,6 +2,8 @@
 
 系统使用 Qwen 解析 PDF、Excel、图片和文本订单，以 FAISS 匹配标准物料库，并对低置信度、价格和交期风险发起人工确认。
 
+当前可运行交付分支是 `system`。本科毕业论文、研究实验和论文草稿位于 `paper` 分支。分支职责与同步规则见 [docs/BRANCHING.md](docs/BRANCHING.md)，Docker 运行流程见 [docs/SYSTEM_RUNBOOK.md](docs/SYSTEM_RUNBOOK.md)。
+
 ## 架构
 
 - React + TypeScript 工作台：提交订单、查看匹配与风控结果、确认异常订单、浏览完整历史。
